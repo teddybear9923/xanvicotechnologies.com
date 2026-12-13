@@ -1,0 +1,120 @@
+:root{
+  --graphit:#22252a;
+  --graphit-2:#2c3036;
+  --eis:#f2f8fb;
+  --akzent:#9fd3e8;
+  --stahl:#2f6680;
+  --stahl-hell:#4a7d96;
+  --text:#2a2e33;
+  --text-leise:#5d656d;
+  --linie:#d6e6ee;
+  --schrift:"Gill Sans","Gill Sans MT",Calibri,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--schrift);font-weight:300;font-size:1.0625rem;line-height:1.75;color:var(--text);background:#fff}
+a{color:var(--stahl);text-decoration:none;border-bottom:1px solid rgba(47,102,128,.3);transition:color .2s,border-color .2s}
+a:hover,a:focus-visible{color:var(--graphit);border-bottom-color:var(--akzent)}
+:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
+h1,h2,h3{font-weight:300;line-height:1.25;color:var(--graphit);margin:0}
+p{margin:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--akzent);color:var(--graphit);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+
+[data-zentrale]:empty{display:none}
+.zeile:has([data-zentrale]:empty){display:none}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.panel{background:var(--graphit);color:#c9d0d6;position:sticky;top:0;height:100vh;height:100dvh}
+.panel-inner{height:100%;display:flex;flex-direction:column;padding:clamp(2.5rem,6vh,4.5rem) clamp(2rem,6vw,6rem);max-width:40rem;margin-left:auto}
+.inhalt{background:var(--eis)}
+
+/* Panel */
+.marke{display:inline-flex;align-items:center;gap:1rem;color:#fff;border:0}
+.marke:hover{color:#fff}
+.zeichen{width:2.5rem;height:2.5rem;color:#6b737c;flex:none}
+.marke-name{font-size:1.35rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.15;font-weight:400}
+.marke-name span{font-size:.72rem;letter-spacing:.42em;color:var(--akzent);font-weight:300}
+.claim{margin-top:2.5rem;font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.45;color:#e9eef2;max-width:22ch}
+.sektionen{margin-top:auto;padding-top:3rem}
+.sektionen ol{list-style:none;margin:0;padding:0;border-left:1px solid #3a3f46}
+.sektionen a{display:flex;align-items:baseline;gap:1rem;padding:.55rem 0 .55rem 1.4rem;margin-left:-1px;color:#8d969f;border:0;border-left:1px solid transparent;font-size:1rem;letter-spacing:.04em;transition:color .25s,border-color .25s}
+.sektionen a:hover{color:#e9eef2}
+.sektionen a.aktiv{color:#fff;border-left-color:var(--akzent)}
+.sektionen .nr{font-size:.72rem;letter-spacing:.1em;color:#5f6770;transition:color .25s}
+.sektionen a.aktiv .nr{color:var(--akzent)}
+.panel-fuss{margin-top:3rem;font-size:.9rem}
+.panel-fuss a{color:#8d969f;border-bottom-color:#3a3f46}
+.panel-fuss a:hover{color:var(--akzent)}
+
+/* Inhalt */
+.block{padding:clamp(5rem,14vh,9rem) clamp(1.5rem,6vw,6rem);max-width:46rem;scroll-margin-top:0}
+.block + .block{border-top:1px solid var(--linie)}
+.block-start{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stahl-hell);margin-bottom:1.75rem}
+h1{font-size:clamp(1.9rem,3.2vw,2.75rem);letter-spacing:-.005em}
+h2{font-size:clamp(1.6rem,2.5vw,2.2rem);margin-bottom:3.5rem}
+h3{font-size:1.2rem;font-weight:400;margin-bottom:.5rem}
+.lead{margin-top:2rem;font-size:1.15rem;color:var(--text-leise);max-width:36rem}
+.block-kontakt .lead{margin-top:-1.75rem;margin-bottom:3rem}
+.aktion{margin-top:3rem;display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:center}
+.knopf{display:inline-block;padding:.85rem 1.6rem;background:var(--graphit);color:#fff;border:1px solid var(--graphit);letter-spacing:.06em;font-size:.95rem}
+.knopf:hover,.knopf:focus-visible{background:transparent;color:var(--graphit);border-color:var(--graphit)}
+.leise{font-size:.95rem;letter-spacing:.04em}
+.raster{margin-top:5rem;width:100%;max-width:30rem;height:auto}
+
+/* Leistungen */
+.leistungen{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 3rem}
+.leistungen div{border-top:1px solid var(--akzent);padding-top:1.25rem}
+.leistungen dt{font-size:1.12rem;font-weight:400;color:var(--graphit);margin-bottom:.6rem}
+.leistungen dd{margin:0;color:var(--text-leise);font-size:1rem}
+
+/* Ablauf */
+.ablauf{list-style:none;margin:0;padding:0;counter-reset:s}
+.ablauf li{counter-increment:s;display:grid;grid-template-columns:3.5rem 1fr;padding:1.75rem 0;border-bottom:1px solid var(--linie)}
+.ablauf li:first-child{padding-top:0}
+.ablauf li::before{content:counter(s,decimal-leading-zero);font-size:.85rem;letter-spacing:.1em;color:var(--stahl-hell);padding-top:.3rem;grid-row:span 2}
+.ablauf p{color:var(--text-leise);font-size:1rem}
+
+/* Über uns */
+.zweispaltig{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.grundsaetze{list-style:none;margin:4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.grundsaetze li{font-size:.95rem;color:var(--text-leise);line-height:1.6}
+.grundsaetze strong{display:block;font-weight:400;color:var(--graphit);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin-bottom:.4rem;padding-bottom:.6rem;border-bottom:1px solid var(--akzent);width:fit-content}
+
+/* Kontakt */
+.kontaktdaten{margin:0;max-width:32rem}
+.kontaktdaten .zeile{display:grid;grid-template-columns:10rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--linie)}
+.kontaktdaten dt{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stahl-hell);padding-top:.2rem}
+.kontaktdaten dd{margin:0;color:var(--graphit);overflow-wrap:anywhere}
+
+/* Footer */
+.fuss{padding:3rem clamp(1.5rem,6vw,6rem);border-top:1px solid var(--linie);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--text-leise);max-width:46rem}
+.trenner{margin:0 .75rem;color:#a9b6bd}
+
+/* Responsive */
+@media (max-width:1100px){
+  .leistungen{gap:3rem 2rem}
+  .zweispaltig{grid-template-columns:1fr;gap:1.5rem}
+}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:relative;height:auto}
+  .panel-inner{max-width:none;margin:0;padding:2.5rem 1.5rem 2rem}
+  .claim{margin-top:1.75rem}
+  .sektionen{margin-top:0;padding-top:2.25rem}
+  .sektionen ol{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border-left:0}
+  .sektionen a{padding:.3rem 0;border-left:0;margin:0;gap:.5rem}
+  .panel-fuss{margin-top:1.5rem}
+  .block-start{min-height:auto}
+  .block{padding:4.5rem 1.5rem}
+  .leistungen{grid-template-columns:1fr;gap:2.5rem}
+  .grundsaetze{grid-template-columns:1fr;gap:1.5rem}
+  .kontaktdaten .zeile{grid-template-columns:1fr;gap:.2rem}
+  .fuss{padding:2.5rem 1.5rem;flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
